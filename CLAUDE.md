@@ -1,5 +1,7 @@
 # MOVE Protocol Project
 
+**Repository:** https://github.com/Splurfa/move-protocol
+
 ## What This Is
 
 MOVE Protocol is a **generative coordination layer** that converts operator intent into builder-ready documentation through four primitives: **Map, Outcome, Verify, Exchange**.
@@ -119,7 +121,7 @@ Operator → MOVE (generates) → Documentation Package → SMALL (governs agent
 
 ### For Contributors
 1. Read the [CONSTITUTION](docs/concepts/why-move-exists.md) to understand why MOVE exists
-2. Review [Research Synthesis](RESEARCH-SYNTHESIS.md) for context
+2. Review [Research Synthesis](research/RESEARCH-SYNTHESIS.md) for context
 3. Check current phase status above
 
 ## Principles
