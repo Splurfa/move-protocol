@@ -1,0 +1,48 @@
+# MOVE Primitives - [Project Name]
+# Generated: [Date]
+# Protocol Version: 1.0
+
+metadata:
+  project_name: ""
+  operator: ""
+  created: ""
+  version: "1.0"
+  status: draft  # draft | validated | complete
+
+map:
+  current_state:
+    description: ""
+    constraints: []
+  desired_state:
+    description: ""
+    success_signals: []
+  gap:
+    blockers: []
+    enablers: []
+
+outcomes:
+  - id: O1
+    description: ""
+    binary_test: ""  # Must be yes/no answerable
+    evidence: ""
+
+verify:
+  criteria:
+    - outcome_id: O1
+      test_method: ""
+      evidence_type: ""  # metric | artifact | behavior | state
+      threshold: ""
+  failure_triggers: []
+
+exchange:
+  operator_value:
+    receives: ""
+    investment: ""
+  builder_value:
+    receives: ""
+    deliverables: []
+  completion_definition: ""
+
+validation:
+  operator_confirmed: false
+  builder_confirmed: false

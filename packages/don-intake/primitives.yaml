@@ -1,0 +1,112 @@
+# MOVE Primitives - Don's Intake Tool
+# Generated: 2026-01-04
+# Protocol Version: 1.0
+
+metadata:
+  project_name: "Don's Intake Tool"
+  operator: "Don"
+  created: "2026-01-04"
+  version: "2.0"
+  status: complete  # draft | validated | complete
+
+map:
+  current_state:
+    description: "Secretary attends intake meetings and manually captures meeting notes, assignee, and Don's check-in date. Secretary manually sends emails and creates calendar events."
+    constraints:
+      - "Don is dependent on secretary availability"
+      - "Secretary must be present in meetings"
+      - "Manual email drafting and sending required"
+      - "Manual calendar event creation required"
+  desired_state:
+    description: "Don records intake meetings himself. System automatically produces summary, assignee, and check-in date. System executes email sending and calendar event creation. Secretary receives notification but does no manual work."
+    success_signals:
+      - "Don operates independently without secretary in meeting"
+      - "System outputs are generated automatically"
+      - "Emails sent automatically to relevant parties"
+      - "Calendar events created automatically"
+      - "Total time from stop-recording to all outputs complete: under 5 minutes"
+  gap:
+    blockers:
+      - "No recording interface exists"
+      - "No transcription system in place"
+      - "No extraction system for structured data"
+      - "No automated email dispatch"
+      - "No automated calendar creation"
+    enablers:
+      - "Don can use recording UI"
+      - "OpenAI Whisper/GPT-4o Mini Transcribe available"
+      - "GPT-5 Mini for extraction"
+      - "Email service APIs (SendGrid/Gmail/Outlook)"
+      - "Calendar APIs (Google Calendar/Outlook)"
+
+outcomes:
+  - id: O1
+    description: "Recording interface exists"
+    binary_test: "Don can open UI, start recording, stop recording"
+    evidence: "URL accessible, start/stop functional"
+  - id: O2
+    description: "System produces summary, assignee, check-in date"
+    binary_test: "Output contains all three fields, user can view and edit them"
+    evidence: "Screenshots of confirmation UI with extracted data"
+  - id: O3
+    description: "Relevant parties receive notifications"
+    binary_test: "Emails arrive at configured addresses"
+    evidence: "Email receipts in inboxes"
+  - id: O4
+    description: "Check-in appears on Don's calendar"
+    binary_test: "Calendar event exists with correct date and title"
+    evidence: "Screenshot of calendar event"
+
+verify:
+  criteria:
+    - outcome_id: O1
+      test_method: "Load UI and perform start/stop recording action"
+      evidence_type: "behavior"
+      threshold: "UI loads, recording functions without errors"
+    - outcome_id: O2
+      test_method: "Process test audio and verify extraction output"
+      evidence_type: "artifact"
+      threshold: "Summary, assignee, and check-in date all present and editable"
+    - outcome_id: O3
+      test_method: "Send test emails and verify receipt"
+      evidence_type: "behavior"
+      threshold: "All configured recipients receive emails"
+    - outcome_id: O4
+      test_method: "Create test calendar event and verify appearance"
+      evidence_type: "state"
+      threshold: "Event exists with correct date, time, and title"
+    - outcome_id: ALL
+      test_method: "End-to-end performance test"
+      evidence_type: "metric"
+      threshold: "Total time from stop-recording to all outputs complete: under 5 minutes"
+  failure_triggers:
+    - "UI does not load"
+    - "Recording fails to capture audio"
+    - "Transcription returns empty or error"
+    - "Extraction returns no usable output"
+    - "User cannot edit fields"
+    - "Email fails to send after retry"
+    - "Calendar event fails to create after retry"
+
+exchange:
+  operator_value:
+    receives: "Time saved per intake (eliminates manual note-taking, email drafting, calendar creation). Operational independence (no longer needs secretary in the meeting). Consistency (every intake produces the same outputs)."
+    investment: "30 minutes for deployment walkthrough. Configuration values (email addresses, calendar credentials, staff list)."
+  builder_value:
+    receives: "Proof of capability delivered. Real-world validation of MOVE Protocol. Foundation for future work."
+    deliverables:
+      - "Working system (hosted or deployable)"
+      - "Test evidence (all tests passing)"
+      - "Configuration instructions"
+      - "6 component specifications"
+      - "Synthetic test data"
+      - "30+ test cases (unit, integration, performance)"
+      - "Configuration schema"
+      - "Deployment checklist"
+      - "Platform architecture (n8n)"
+      - "Operating cost analysis"
+  completion_definition: "Phase 1 is complete when system works as specified, Don confirms it saves him time, and value has transferred."
+
+validation:
+  operator_confirmed: false  # Don to confirm after deployment
+  builder_confirmed: false  # Builder to confirm after test evidence
